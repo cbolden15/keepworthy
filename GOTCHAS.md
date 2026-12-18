@@ -30,18 +30,17 @@
   reached that machine.
 - **Capture extra license:** trafilatura is Apache-2.0 from 1.8.0 on; earlier
   releases are GPLv3+. Never pin it below 1.8.0.
-- tld is MPL-1.1 OR GPL-2.0-only OR LGPL-2.1-or-later; Keepworthy uses it
-  under MPL-1.1. Other licenses in the extra: pypdf and lxml BSD-3-Clause,
-  certifi MPL-2.0, regex Apache-2.0 AND CNRI-Python, the rest MIT, BSD, or
-  Apache.
+- Other licenses in the extra: pypdf and lxml BSD-3-Clause, certifi MPL-2.0,
+  regex Apache-2.0 AND CNRI-Python, the rest MIT, BSD, or Apache. trafilatura
+  2.4.0 no longer pulls in tld, so the lock holds nothing under MPL-1.1.
 - **Capture lock age gate:** the lock takes only releases at least 14 days
-  old, so the pypdf pin trails upstream. 6.21.4 (2026-10-28, two security
-  fixes) clears the gate on 2026-11-11; bump the pin then and move
-  `--exclude-newer` to 14 days before the regeneration date. Regenerate from
-  the repo root with:
+  old, so a pin can trail upstream. pypdf is on 6.21.4 (2026-10-28, two
+  security fixes), the last 6.x release; moving to 7.x is a separate decision.
+  When you bump a pin, move `--exclude-newer` to 14 days before the
+  regeneration date. Regenerate from the repo root with:
 
   ```sh
-  { printf '%s\n' '# Optional article and PDF extraction; regenerate with the command in GOTCHAS.md.' '--only-binary=:all:' '--require-hashes'; printf 'trafilatura==2.3.1\npypdf==6.21.1\n' | uv pip compile - --generate-hashes --python-version 3.12 --only-binary :all: --exclude-newer 2026-10-18T00:00:00Z --no-header --no-annotate --quiet; } > requirements-capture.lock
+  { printf '%s\n' '# Optional article and PDF extraction; regenerate with the command in GOTCHAS.md.' '--only-binary=:all:' '--require-hashes'; printf 'trafilatura==2.4.0\npypdf==6.21.4\n' | uv pip compile - --generate-hashes --python-version 3.12 --only-binary :all: --exclude-newer 2026-12-03T00:00:00Z --no-header --no-annotate --quiet; } > requirements-capture.lock
   ```
 
 - **Article fetches carry no cookies:** `fetch_article` must never use the
