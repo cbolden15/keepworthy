@@ -4,6 +4,8 @@
 
 - Try English (Original) captions when YouTube's default English track
   fails or has no usable captions.
+- The optional article and PDF extra moves to pypdf 6.21.4, which has two
+  security fixes, and trafilatura 2.4.0.
 
 ## 0.4.0 — 2026-11-03
 

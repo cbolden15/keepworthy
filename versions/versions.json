@@ -9,146 +9,311 @@
     {
       "name": "python-3.12",
       "version": "3.12",
-      "source": {"kind": "manual", "note": "only the minor line is stated; the patch release comes from the host or the setup-python action"},
+      "source": {
+        "kind": "manual",
+        "note": "only the minor line is stated; the patch release comes from the host or the setup-python action"
+      },
       "within": "3.12.",
       "note": "the application runtime; the locks are compiled for this line and the type annotations need it",
       "sites": [
-        {"path": "README.md", "pattern": "1. Python {version} (`brew"},
-        {"path": "README.md", "pattern": "brew install python@{version}` on macOS"},
-        {"path": "README.md", "pattern": "python{version} -m "},
-        {"path": "deploy.md", "pattern": "python{version} -m "},
-        {"path": "backfill.py", "pattern": "python{version} backfill.py"},
-        {"path": "GOTCHAS.md", "pattern": "use Python {version}. Some"},
-        {"path": "GOTCHAS.md", "pattern": "--python-version {version} --only-binary"},
-        {"path": "docs/linux-sandboxes.md", "pattern": "x86-64, and Python\n{version}. Basic"},
-        {"path": "docs/linux-sandboxes.md", "pattern": "python{version} -m venv"},
-        {"path": "requirements-capture.txt", "pattern": "CPython {version}, wheels only"},
-        {"path": "requirements-media.lock", "pattern": "Linux CPython {version}, wheels only", "sync": false},
-        {"path": "requirements-dev.lock", "pattern": "Frozen Python {version} test environment", "sync": false},
-        {"path": ".github/workflows/checks.yml", "pattern": "python-version: '{version}'"}
+        {
+          "path": "README.md",
+          "pattern": "1. Python {version} (`brew"
+        },
+        {
+          "path": "README.md",
+          "pattern": "brew install python@{version}` on macOS"
+        },
+        {
+          "path": "README.md",
+          "pattern": "python{version} -m "
+        },
+        {
+          "path": "deploy.md",
+          "pattern": "python{version} -m "
+        },
+        {
+          "path": "backfill.py",
+          "pattern": "python{version} backfill.py"
+        },
+        {
+          "path": "GOTCHAS.md",
+          "pattern": "use Python {version}. Some"
+        },
+        {
+          "path": "GOTCHAS.md",
+          "pattern": "--python-version {version} --only-binary"
+        },
+        {
+          "path": "docs/linux-sandboxes.md",
+          "pattern": "x86-64, and Python\n{version}. Basic"
+        },
+        {
+          "path": "docs/linux-sandboxes.md",
+          "pattern": "python{version} -m venv"
+        },
+        {
+          "path": "requirements-capture.txt",
+          "pattern": "CPython {version}, wheels only"
+        },
+        {
+          "path": "requirements-media.lock",
+          "pattern": "Linux CPython {version}, wheels only",
+          "sync": false
+        },
+        {
+          "path": "requirements-dev.lock",
+          "pattern": "Frozen Python {version} test environment",
+          "sync": false
+        },
+        {
+          "path": ".github/workflows/checks.yml",
+          "pattern": "python-version: '{version}'"
+        }
       ]
     },
     {
       "name": "ubuntu",
       "version": "24.04",
-      "source": {"kind": "manual", "note": "the supported Linux sandbox host and the hosted CI runner image"},
+      "source": {
+        "kind": "manual",
+        "note": "the supported Linux sandbox host and the hosted CI runner image"
+      },
       "note": "the sandbox host release and the CI runner move together",
       "sites": [
-        {"path": ".github/workflows/checks.yml", "pattern": "runs-on: ubuntu-{version}"},
-        {"path": "docs/linux-sandboxes.md", "pattern": "for Ubuntu {version}, x86-64"}
+        {
+          "path": ".github/workflows/checks.yml",
+          "pattern": "runs-on: ubuntu-{version}"
+        },
+        {
+          "path": "docs/linux-sandboxes.md",
+          "pattern": "for Ubuntu {version}, x86-64"
+        }
       ]
     },
     {
       "name": "actions/checkout",
-      "version": "4",
-      "values": {"commit": "11d5960a326750d5838078e36cf38b85af677262"},
-      "source": {"kind": "github", "repo": "actions/checkout"},
+      "version": "7.0.1",
+      "values": {
+        "commit": "3d3c42e5aac5ba805825da76410c181273ba90b1"
+      },
+      "source": {
+        "kind": "github",
+        "repo": "actions/checkout"
+      },
       "note": "pinned by commit; the comment beside it names only the major",
       "sites": [
-        {"path": ".github/workflows/checks.yml", "pattern": "actions/checkout@{commit} # v{version}"}
+        {
+          "path": ".github/workflows/checks.yml",
+          "pattern": "actions/checkout@{commit} # v{version}"
+        }
       ]
     },
     {
       "name": "actions/setup-python",
-      "version": "5",
-      "values": {"commit": "a26af69be951a213d495a4c3e4e4022e16d87065"},
-      "source": {"kind": "github", "repo": "actions/setup-python"},
+      "version": "7.1.0",
+      "values": {
+        "commit": "6d4fd22b20465ccc0f7354476588e8df7c9ca0e0"
+      },
+      "source": {
+        "kind": "github",
+        "repo": "actions/setup-python"
+      },
       "note": "pinned by commit; the comment beside it names only the major",
       "sites": [
-        {"path": ".github/workflows/checks.yml", "pattern": "actions/setup-python@{commit} # v{version}"}
+        {
+          "path": ".github/workflows/checks.yml",
+          "pattern": "actions/setup-python@{commit} # v{version}"
+        }
       ]
     },
     {
       "name": "gitleaks",
       "version": "8.30.1",
-      "values": {"sha256": "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb"},
-      "source": {"kind": "github", "repo": "gitleaks/gitleaks"},
+      "values": {
+        "sha256": "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb"
+      },
+      "source": {
+        "kind": "github",
+        "repo": "gitleaks/gitleaks"
+      },
       "note": "the CI secret scanner; sha256 is the linux x64 release tarball, so a bump needs --set sha256",
       "sites": [
-        {"path": ".github/workflows/checks.yml", "pattern": "releases/download/v{version}/gitleaks_"},
-        {"path": ".github/workflows/checks.yml", "pattern": "/gitleaks_{version}_linux_x64.tar.gz"},
-        {"path": ".github/workflows/checks.yml", "pattern": "echo '{sha256}  /tmp/gitleaks.tar.gz'"}
+        {
+          "path": ".github/workflows/checks.yml",
+          "pattern": "releases/download/v{version}/gitleaks_"
+        },
+        {
+          "path": ".github/workflows/checks.yml",
+          "pattern": "/gitleaks_{version}_linux_x64.tar.gz"
+        },
+        {
+          "path": ".github/workflows/checks.yml",
+          "pattern": "echo '{sha256}  /tmp/gitleaks.tar.gz'"
+        }
       ]
     },
     {
       "name": "trafilatura",
-      "version": "2.3.1",
-      "source": {"kind": "pypi", "package": "trafilatura"},
+      "version": "2.4.0",
+      "source": {
+        "kind": "pypi",
+        "package": "trafilatura"
+      },
       "note": "optional article text extraction; the capture lock is compiled from the command in GOTCHAS.md, so a bump regenerates the lock",
       "sites": [
-        {"path": "GOTCHAS.md", "pattern": "printf 'trafilatura=={version}\\n"},
-        {"path": "requirements-capture.lock", "pattern": "\ntrafilatura=={version} \\", "sync": false}
+        {
+          "path": "GOTCHAS.md",
+          "pattern": "printf 'trafilatura=={version}\\n"
+        },
+        {
+          "path": "requirements-capture.lock",
+          "pattern": "\ntrafilatura=={version} \\",
+          "sync": false
+        }
       ]
     },
     {
       "name": "pypdf",
-      "version": "6.21.1",
-      "source": {"kind": "pypi", "package": "pypdf"},
+      "version": "6.21.4",
+      "source": {
+        "kind": "pypi",
+        "package": "pypdf"
+      },
       "note": "optional PDF text extraction; the capture lock is compiled from the command in GOTCHAS.md, so a bump regenerates the lock",
       "sites": [
-        {"path": "GOTCHAS.md", "pattern": "\\npypdf=={version}\\n"},
-        {"path": "requirements-capture.lock", "pattern": "\npypdf=={version} \\", "sync": false}
+        {
+          "path": "GOTCHAS.md",
+          "pattern": "\\npypdf=={version}\\n"
+        },
+        {
+          "path": "requirements-capture.lock",
+          "pattern": "\npypdf=={version} \\",
+          "sync": false
+        }
       ]
     },
     {
       "name": "faster-whisper",
       "version": "1.2.1",
-      "source": {"kind": "pypi", "package": "faster-whisper"},
+      "source": {
+        "kind": "pypi",
+        "package": "faster-whisper"
+      },
       "note": "the offline speech-to-text runtime in the media sandbox",
       "sites": [
-        {"path": "docs/linux-sandboxes.md", "pattern": "uses faster-whisper {version}, CTranslate2"},
-        {"path": "requirements-media.lock", "pattern": "\nfaster-whisper=={version} \\", "sync": false}
+        {
+          "path": "docs/linux-sandboxes.md",
+          "pattern": "uses faster-whisper {version}, CTranslate2"
+        },
+        {
+          "path": "requirements-media.lock",
+          "pattern": "\nfaster-whisper=={version} \\",
+          "sync": false
+        }
       ]
     },
     {
       "name": "ctranslate2",
       "version": "4.8.4",
-      "source": {"kind": "pypi", "package": "ctranslate2"},
+      "source": {
+        "kind": "pypi",
+        "package": "ctranslate2"
+      },
       "note": "the inference engine under faster-whisper",
+      "hold": "no CI job installs the media lock, so a bump is proven only by rebuilding the offline worker's Linux runtime and running a transcription there",
       "sites": [
-        {"path": "docs/linux-sandboxes.md", "pattern": "CTranslate2 {version}, and PyAV"},
-        {"path": "requirements-media.lock", "pattern": "\nctranslate2=={version} \\", "sync": false}
+        {
+          "path": "docs/linux-sandboxes.md",
+          "pattern": "CTranslate2 {version}, and PyAV"
+        },
+        {
+          "path": "requirements-media.lock",
+          "pattern": "\nctranslate2=={version} \\",
+          "sync": false
+        }
       ]
     },
     {
       "name": "av",
       "version": "18.1.0",
-      "source": {"kind": "pypi", "package": "av"},
+      "source": {
+        "kind": "pypi",
+        "package": "av"
+      },
       "note": "PyAV, the media decoder used by faster-whisper",
       "sites": [
-        {"path": "docs/linux-sandboxes.md", "pattern": "and PyAV\n{version}. It needs"},
-        {"path": "requirements-media.lock", "pattern": "\nav=={version} \\", "sync": false}
+        {
+          "path": "docs/linux-sandboxes.md",
+          "pattern": "and PyAV\n{version}. It needs"
+        },
+        {
+          "path": "requirements-media.lock",
+          "pattern": "\nav=={version} \\",
+          "sync": false
+        }
       ]
     },
     {
       "name": "claude-code",
       "version": "2.1.310",
-      "source": {"kind": "npm", "package": "@anthropic-ai/claude-code"},
+      "source": {
+        "kind": "npm",
+        "package": "@anthropic-ai/claude-code"
+      },
       "hold": "2.1.310 is the version the isolated launcher flags were last verified with; moving it means re-running the sandbox probe, so it is planned work and not a value swap",
       "note": "the summarization CLI the model sandbox runs; any version with tool restrictions and a strict empty MCP config should work, this is the one checked",
       "sites": [
-        {"path": "README.md", "pattern": "checked with Claude Code {version}."},
-        {"path": "docs/linux-sandboxes.md", "pattern": "verified with version\n{version}. This repository"}
+        {
+          "path": "README.md",
+          "pattern": "checked with Claude Code {version}."
+        },
+        {
+          "path": "docs/linux-sandboxes.md",
+          "pattern": "verified with version\n{version}. This repository"
+        }
       ]
     },
     {
       "name": "gemini-transcription-model",
-      "labels": {"model": "gemini-2.5-flash"},
-      "source": {"kind": "manual", "note": "the optional legacy transcription provider's default model id"},
+      "labels": {
+        "model": "gemini-2.5-flash"
+      },
+      "source": {
+        "kind": "manual",
+        "note": "the optional legacy transcription provider's default model id"
+      },
       "note": "the default for GEMINI_MODEL",
       "sites": [
-        {"path": "config.env.example", "pattern": "\nGEMINI_MODEL={model}\n"},
-        {"path": "src/config.py", "pattern": "\"GEMINI_MODEL\": \"{model}\","}
+        {
+          "path": "config.env.example",
+          "pattern": "\nGEMINI_MODEL={model}\n"
+        },
+        {
+          "path": "src/config.py",
+          "pattern": "\"GEMINI_MODEL\": \"{model}\","
+        }
       ]
     },
     {
       "name": "faster-whisper-large-v3-turbo",
-      "values": {"revision": "0a363e9161cbc7ed1431c9597a8ceaf0c4f78fcf"},
-      "source": {"kind": "manual", "note": "a Hugging Face repository revision; the weight files are checked against the sha256 list in examples/whisper-model.json"},
+      "values": {
+        "revision": "0a363e9161cbc7ed1431c9597a8ceaf0c4f78fcf"
+      },
+      "source": {
+        "kind": "manual",
+        "note": "a Hugging Face repository revision; the weight files are checked against the sha256 list in examples/whisper-model.json"
+      },
       "note": "the offline transcription weights; the worker reports this revision with every result",
       "sites": [
-        {"path": "examples/whisper-model.json", "pattern": "\"revision\": \"{revision}\","},
-        {"path": "bin/media_worker.py", "pattern": "'model_revision': '{revision}'"}
+        {
+          "path": "examples/whisper-model.json",
+          "pattern": "\"revision\": \"{revision}\","
+        },
+        {
+          "path": "bin/media_worker.py",
+          "pattern": "'model_revision': '{revision}'"
+        }
       ]
     }
   ],
